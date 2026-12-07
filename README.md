@@ -1,11 +1,20 @@
 # Lemon DeepLink React Native SDK
 
-React Native integration for Lemon DeepLink, with a separate Expo integration package in the same repository.
+Bare React Native integration for Lemon DeepLink.
 
-Planned packages:
-- @lemonsquared/deeplink — core React Native package for bare React Native projects
-- @lemonsquared/deeplink-expo — Expo config plugin and Expo-specific setup
+## Architecture
 
-The React Native package bridges the native iOS and Android SDKs. It exposes typed link results and events while leaving navigation to the host application.
+- TurboModule + React Native Codegen on the New Architecture.
+- Bridges the canonical native Swift and Kotlin SDKs.
+- Exposes typed resolved links, initial-link retrieval and event tracking.
+- Leaves navigation to the host application.
 
-Status: initial repository setup; implementation pending.
+No Expo dependency and no duplicate networking, matching or attribution implementation.
+
+## Package
+
+- `@lemonsquared/deeplink` — bare React Native package.
+
+## Status
+
+Native SDKs are being stabilised before the bridge is connected to their distributable iOS and Android packages. The bridge will target supported bare React Native releases with the New Architecture enabled.
