@@ -11,10 +11,35 @@ Bare React Native integration for Lemon DeepLink.
 
 No Expo dependency and no duplicate networking, matching or attribution implementation.
 
+## JavaScript API
+
+```ts
+import * as DeepLink from '@lemonsquared/deeplink';
+
+await DeepLink.initialize({
+  apiBaseUrl: 'https://api.example.com',
+  publishableKey: 'YOUR_PUBLISHABLE_KEY',
+  customSchemes: ['myapp'],
+  shouldUseClipboard: true,
+});
+
+DeepLink.addLinkListener(link => {
+  // Navigate using your app's own router.
+});
+
+DeepLink.start();
+
+const initialLink = await DeepLink.getInitialLink();
+// Forward incoming URLs from the host app's Linking integration:
+const link = await DeepLink.handleURL(incomingUrl);
+```
+
 ## Package
 
-- `@lemonsquared/deeplink` — bare React Native package.
+- `@lemonsquared/deeplink`
+- React Native 0.76+; New Architecture / TurboModules required
+- Bare React Native; no Expo runtime dependency
 
 ## Status
 
-Native SDKs are being stabilised before the bridge is connected to their distributable iOS and Android packages. The bridge will target supported bare React Native releases with the New Architecture enabled.
+The TypeScript facade and Codegen contract are defined. Native iOS/Android bridge implementations are gated on distributable Swift and Kotlin SDK artifacts. See [the native adapter contract](docs/native-adapter-contract.md). This repository does not yet claim a fully installable native bridge.
