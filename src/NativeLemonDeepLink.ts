@@ -28,7 +28,7 @@ export interface Spec extends TurboModule {
   getInitialLink(): Promise<NativeDeepLink | null>;
   handleURL(url: string): Promise<NativeDeepLink | null>;
   track(name: string, properties: CodegenTypes.UnsafeObject): Promise<void>;
-  onLink(callback: (link: NativeDeepLink) => void): CodegenTypes.EventSubscription;
+  readonly onLink: CodegenTypes.EventEmitter<NativeDeepLink>;
 }
 
 export default TurboModuleRegistry.getEnforcing<Spec>('LemonDeepLink');
