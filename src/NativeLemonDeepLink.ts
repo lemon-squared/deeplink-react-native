@@ -1,13 +1,14 @@
-import type {CodegenTypes, TurboModule} from 'react-native';
+import type {TurboModule} from 'react-native';
+import type {EventEmitter, UnsafeObject} from 'react-native/Libraries/Types/CodegenTypes';
 import {TurboModuleRegistry} from 'react-native';
 
 export type NativeDeepLink = {
   id: string;
   url: string;
   pathname: string;
-  params: CodegenTypes.UnsafeObject;
-  metadata: CodegenTypes.UnsafeObject;
-  campaign?: CodegenTypes.UnsafeObject;
+  params: UnsafeObject;
+  metadata: UnsafeObject;
+  campaign?: UnsafeObject;
   matchType: string;
   linkId?: string;
   clickId?: string;
@@ -27,8 +28,8 @@ export interface Spec extends TurboModule {
   start(): void;
   getInitialLink(): Promise<NativeDeepLink | null>;
   handleURL(url: string): Promise<NativeDeepLink | null>;
-  track(name: string, properties: CodegenTypes.UnsafeObject): Promise<void>;
-  readonly onLink: CodegenTypes.EventEmitter<NativeDeepLink>;
+  track(name: string, properties: UnsafeObject): Promise<void>;
+  readonly onLink: EventEmitter<NativeDeepLink>;
 }
 
 export default TurboModuleRegistry.getEnforcing<Spec>('LemonDeepLink');
