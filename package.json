@@ -1,0 +1,26 @@
+{
+  "name": "@lemonsquared/deeplink",
+  "version": "0.1.0",
+  "description": "Bare React Native SDK for Lemon DeepLink",
+  "main": "src/index.ts",
+  "types": "src/index.ts",
+  "react-native": "src/index.ts",
+  "source": "src/index.ts",
+  "files": ["src", "android", "ios", "*.podspec", "README.md"],
+  "peerDependencies": {
+    "react": "*",
+    "react-native": ">=0.76"
+  },
+  "codegenConfig": {
+    "name": "LemonDeepLinkSpec",
+    "type": "modules",
+    "jsSrcsDir": "src",
+    "android": {
+      "javaPackageName": "co.lemonsquared.deeplink.reactnative"
+    }
+  },
+  "scripts": {
+    "typecheck": "tsc --noEmit"
+  },
+  "license": "MIT"
+}
